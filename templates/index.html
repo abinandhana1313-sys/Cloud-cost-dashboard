@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud Cost Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>Cloud Cost Optimization Dashboard</h1>
+
+<h2>Total Monthly Cost: ${{total_cost}}</h2>
+
+<canvas id="costChart"></canvas>
+
+<script>
+
+const services = {{services | tojson}};
+const costs = {{costs | tojson}};
+
+const ctx = document.getElementById('costChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: services,
+        datasets: [{
+            label: 'Monthly Cost',
+            data: costs
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>
